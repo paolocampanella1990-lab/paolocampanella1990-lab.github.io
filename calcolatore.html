@@ -233,7 +233,7 @@ footer a{color:var(--ink)}
   <span class="eyebrow">Calcolatore gratuito</span>
   <h1>Quanto ti resta <em>in tasca</em>?</h1>
   <p class="sub">Prezzo della seduta, sedute a settimana, settimane di lavoro: in un attimo vedi quanto va in tasse ed ENPAP e quanto resta a te, con le regole del forfettario 2026 e 2027.</p>
-  <p class="agg">Aggiornato al 13 novembre 2026</p>
+  <p class="agg">Aggiornato al 25 novembre 2026</p>
 </div></section>
 <main><div class="wrap largo">
 
@@ -267,7 +267,7 @@ footer a{color:var(--ink)}
   </div>
 </div>
 
-<div class="box lav"><p><b>Come calcoliamo.</b> Regime forfettario con coefficiente di redditività del 78% (quello delle attività degli psicologi). Imposta sostitutiva del 5% nei primi 5 anni, poi del 15%. ENPAP: contributo soggettivo (10% del reddito nel 2026, 11% nel 2027, con il minimo di 856 €), contributo integrativo in fattura (2% nel 2026, 4% dal 2027, minimo 66 €: lo paga il paziente e lo versi all'ENPAP) e contributo di maternità (circa 130 €). I contributi si deducono dal reddito come se l'anno prima fossero stati uguali. Marca da bollo esclusa (la paga il paziente).</p></div>
+<div class="box lav"><p><b>Come calcoliamo.</b> Regime forfettario con coefficiente di redditività del 78% (quello delle attività degli psicologi). Imposta sostitutiva del 5% nei primi 5 anni, poi del 15%. ENPAP: contributo soggettivo (11% del reddito 2026, 12% del reddito 2027, con il minimo di 856 €), contributo integrativo in fattura (2% nel 2026, 4% dal 2027, minimo 66 €: lo paga il paziente e lo versi all'ENPAP) e contributo di maternità (circa 130 €). I contributi si deducono dal reddito come se l'anno prima fossero stati uguali. Marca da bollo esclusa (la paga il paziente).</p></div>
 <p class="nota">È una stima per orientarsi, non un conteggio fiscale: le cifre vere dipendono dagli acconti, dagli anni precedenti e dalla tua situazione. Il programma fa questi conti sulle tue fatture vere e ti dice ogni mese quanto mettere da parte; per le decisioni importanti confrontati con il commercialista.</p>
 
 <section class="cta-fine">
@@ -287,7 +287,7 @@ footer a{color:var(--ink)}
   const $ = id => document.getElementById(id);
   const eur = v => '€ ' + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   function simula(onorari) {
-    const ps = st.anno >= 2027 ? .11 : .10, pi = st.anno >= 2027 ? .04 : .02, R = onorari * COEFF;
+    const ps = st.anno >= 2027 ? .12 : .11, pi = st.anno >= 2027 ? .04 : .02, R = onorari * COEFF;
     const sogg = onorari > 0 ? Math.max(MIN.sogg, R * ps) : 0, integr = onorari > 0 ? Math.max(MIN.integr, onorari * pi) : 0, mat = onorari > 0 ? MAT : 0;
     const imposta = Math.max(0, (R - sogg - mat) * st.aliq / 100), cassa = onorari * pi;
     return { onorari, cassa, imposta, sogg, integr, mat, netto: onorari + cassa - imposta - sogg - integr - mat };
